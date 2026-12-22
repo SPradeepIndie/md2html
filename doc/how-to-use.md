@@ -62,12 +62,3 @@ Optional environment variables:
 - `PORT` — port number (default `8000`)
 
 ---
-
-## 5. Deploy to Vercel
-
-**Live Deployed URL:** *(To be added after deployment completes)*
-
-1. Push this repository to GitHub.
-2. Open [vercel.com](https://vercel.com), click **Add New Project**, and import the repository.
-3. Keep the default project settings — `vercel.json` automatically configures `server.py` (which exports `handler = Md2HtmlHandler`) and bundles `web/**`, `samples/**`, and the compiler modules, while `requirements.txt` installs `ply==3.11`.
-4. Click **Deploy**.
