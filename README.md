@@ -73,11 +73,19 @@ Open `http://127.0.0.1:8000` in your browser. Features:
 
 ---
 
-## 5. Hosting from GitHub
+## 5. Deploying to Vercel (with Live PLY Backend)
 
-Because the web studio executes the **Python PLY backend** (`server.py`) for every conversion:
-1. Push `md2html/app/` to a GitHub repository.
-2. Connect the repository to a Python-capable host such as **Render**, **Railway**, or **PythonAnywhere**.
-   - **Build command:** `pip install -r requirements.txt`
-   - **Start command:** `HOST=0.0.0.0 python3 server.py` (reads the platform's `PORT` environment variable automatically).
-3. *(GitHub Pages alone only serves static HTML/JS and cannot run Python/PLY on the server.)*
+This folder is ready to deploy directly to **Vercel** using Python serverless functions (`api/`):
+1. Push the contents of `md2html/app/` to a GitHub repository (if pushing the full parent repo instead, set Vercel's **Root Directory** to `md2html/app` — or keep this folder as the repo root).
+2. In Vercel, click **Add New Project** → import your GitHub repository.
+3. Keep defaults (**Framework Preset:** `Other`; `vercel.json` sets `outputDirectory: "web"` and routes `/api/*` to the Python PLY functions, and `requirements.txt` installs `ply==3.11`).
+4. Click **Deploy**.
+
+### Vercel Serverless Layout
+- `vercel.json` — static output directory (`web/`), `includeFiles`, and `/api/*` rewrites.
+- `api/health.py` — `GET /api/health`
+- `api/convert.py` — `POST /api/convert` (runs `ply.lex`, `ply.yacc`, and `HTMLGenerator`)
+- `api/samples.py` — `GET /api/samples/demo` and `GET /api/samples/warnings`
+- `api/_common.py` — shared path & JSON helpers (`_` prefix is not exposed as a route)
+
+*(Local `python3 server.py` continues to work unchanged. GitHub Pages alone only serves static files and cannot run Python/PLY.)*
