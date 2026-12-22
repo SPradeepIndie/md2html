@@ -54,3 +54,5 @@ Provide a simple, free, and reliable tool that lets anyone read, preview, and ex
 ## 6. License
 
 Released under the [MIT License](./LICENSE).
+
+**Live Deployed URL:** *[(follow this link)](https://md2html-katta.vercel.app/)*
