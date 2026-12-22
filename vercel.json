@@ -1,0 +1,17 @@
+{
+  "outputDirectory": "web",
+  "functions": {
+    "api/convert.py": {
+      "includeFiles": "{md2html,lexer,syntax_parser,ast_nodes,tokens,html_generator}.py"
+    },
+    "api/samples.py": {
+      "includeFiles": "samples/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/health.py" },
+    { "source": "/api/convert", "destination": "/api/convert.py" },
+    { "source": "/api/samples/demo", "destination": "/api/samples.py?name=demo" },
+    { "source": "/api/samples/warnings", "destination": "/api/samples.py?name=warnings" }
+  ]
+}
