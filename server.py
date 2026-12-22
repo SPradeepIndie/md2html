@@ -30,7 +30,7 @@ def _json_response(handler: BaseHTTPRequestHandler, status: int, payload: Dict[s
     handler.wfile.write(body)
 
 
-class Md2HtmlHandler(BaseHTTPRequestHandler):
+class handler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args: Any) -> None:
         print(f"[md2html] {self.address_string()} - {fmt % args}")
 
@@ -120,13 +120,13 @@ class Md2HtmlHandler(BaseHTTPRequestHandler):
 
 
 # Top-level entrypoint required by Vercel's Python serverless runtime.
-handler = Md2HtmlHandler
+Md2HtmlHandler= handler
 
 
 def main() -> None:
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer((host, port), Md2HtmlHandler)
+    server = ThreadingHTTPServer((host, port), handler)
     print(f"md2html PLY web server running at http://{host}:{port}")
     try:
         server.serve_forever()
