@@ -1,4 +1,8 @@
-"""Token specification for the Markdown-to-HTML (md2html) PLY front-end."""
+"""Token specification for the Markdown-to-HTML (md2html) PLY front-end.
+
+Author: Sanjaya Pradeep
+Declares all block-level and inline terminal tokens emitted by the lexer.
+"""
 
 tokens = (
     # Block-level tokens (emitted in INITIAL state)

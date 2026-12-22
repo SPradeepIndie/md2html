@@ -1,4 +1,8 @@
-"""Abstract Syntax Tree (AST) node definitions for md2html."""
+"""Abstract Syntax Tree (AST) node definitions for md2html.
+
+Author: Sanjaya Pradeep
+Provides typed AST node classes with JSON serialization and ASCII tree output.
+"""
 
 from dataclasses import dataclass, field
 from typing import Any, Dict, List

@@ -1,91 +1,56 @@
-# md2html — PLY Markdown-to-HTML Compiler & Web Studio
+# md2html
 
-**Course:** CSC4212: Compilers and Theory of Computation (CA2)  
-**Author:** K. A. S. P. Katuwawala (`SC/2021/12365`)  
-**Institution:** Department of Computer Science, University of Ruhuna
+**Author:** Sanjaya Pradeep
 
-`md2html` converts plain-text Markdown (`.md`) files into clean, self-contained, styled HTML web pages that open nicely in any browser. It implements a formal compiler pipeline using **Python PLY** (`ply.lex` and `ply.yacc`) with zero LALR(1) conflicts.
+**Live Web App:** *(To be added after Vercel deployment)*
 
 ---
 
-## 1. Directory Layout
+## 1. Basic Idea
 
-```text
-md2html/app/
-├── tokens.py          # Formal token specification (block + inline)
-├── ast_nodes.py       # AST node hierarchy + ASCII tree renderer
-├── lexer.py           # Stateful DFA scanner (INITIAL, inline, codeblock)
-├── syntax_parser.py   # LALR(1) shift-reduce BNF parser (ply.yacc)
-├── html_generator.py  # Safe HTML + embedded CSS code generator
-├── md2html.py         # Command-line converter (--tokens, --tree, --open)
-├── server.py          # Built-in HTTP server powering the web studio
-├── requirements.txt   # ply==3.11
-├── samples/
-│   ├── demo.md
-│   └── warning_demo.md
-└── web/
-    ├── index.html     # Split-screen Markdown-to-HTML web UI
-    ├── style.css
-    └── app.js
-```
+Plain Markdown (`.md`) files are great for writing notes, guides, and documentation, but opening them in an ordinary text editor shows raw formatting symbols instead of a formatted page. **md2html** solves this everyday problem by converting any Markdown document into a clean, readable web page that opens directly in a web browser.
 
 ---
 
-## 2. Requirements & Setup
+## 2. Goal
 
-```bash
-python3 -m pip install -r requirements.txt
-```
-
-Only `ply==3.11` is required. The web server uses Python's standard library (`http.server`).
+Provide a simple, free, and reliable tool that lets anyone read, preview, and export formatted Markdown documents comfortably in a browser without relying on specialized desktop editors or paid software.
 
 ---
 
-## 3. Command-Line Usage
+## 3. Core Functionalities
 
-```bash
-# Convert demo.md -> demo.html
-python3 md2html.py samples/demo.md
-
-# Show PLY token table and AST tree
-python3 md2html.py samples/demo.md --tokens --tree
-
-# Test warning detection on unclosed markers
-python3 md2html.py samples/warning_demo.md
-
-# Convert and open in your web browser
-python3 md2html.py samples/demo.md --open
-```
+- Convert Markdown documents into clean, styled web pages ready for browser viewing.
+- Provide a live split-screen web view to type, paste, or upload a `.md` file and preview it immediately.
+- Allow users to copy or download the generated web page as a standalone `.html` file.
+- Highlight incomplete or malformed Markdown formatting with clear line-and-column warnings while still displaying the rest of the document.
+- Support everyday reading layouts including headings, paragraphs, bold and italic text, inline code, fenced code blocks, bullet lists, numbered lists, blockquotes, horizontal dividers, and clickable links.
+- Automatically sanitize links and text so viewing untrusted notes stays safe.
 
 ---
 
-## 4. Web Studio Usage (Local)
+## 4. Functional Requirements
 
-```bash
-python3 server.py
-```
-
-Open `http://127.0.0.1:8000` in your browser. Features:
-- Live Markdown editor calling `POST /api/convert` (powered directly by `ply.lex` + `ply.yacc`).
-- Upload any `.md` file from your computer or load built-in samples.
-- Five output tabs: **Preview** (sandboxed iframe), **HTML Code**, **Tokens**, **AST**, and **Diagnostics**.
-- One-click **Copy HTML** and **Download `.html`**.
+| ID | Requirement |
+| :--- | :--- |
+| **FR-1** | Users can convert a Markdown file or pasted Markdown text into a formatted HTML web page. |
+| **FR-2** | Users can upload local `.md`, `.markdown`, or `.txt` files directly in the web interface. |
+| **FR-3** | Users can preview the formatted page side by side with the original Markdown input. |
+| **FR-4** | Users can inspect the generated HTML output, copy it to the clipboard, or download it as a `.html` file. |
+| **FR-5** | Users receive clear warnings indicating the exact line and column of unclosed formatting or unsafe links. |
+| **FR-6** | The tool supports both a web interface for interactive reading and a command-line mode for quick local conversion. |
+| **FR-7** | Built-in sample documents are available so first-time users can explore normal formatting and warning detection immediately. |
 
 ---
 
-## 5. Deploying to Vercel (with Live PLY Backend)
+## 5. Documentation
 
-This folder is ready to deploy directly to **Vercel** using Python serverless functions (`api/`):
-1. Push the contents of `md2html/app/` to a GitHub repository (if pushing the full parent repo instead, set Vercel's **Root Directory** to `md2html/app` — or keep this folder as the repo root).
-2. In Vercel, click **Add New Project** → import your GitHub repository.
-3. Keep defaults (**Framework Preset:** `Other`; `vercel.json` sets `outputDirectory: "web"` and routes `/api/*` to the Python PLY functions, and `requirements.txt` installs `ply==3.11`).
-4. Click **Deploy**.
+- **[Architecture](./doc/architecture.md)** — Overall system structure, compilation pipeline, components, security model, and hosting design.
+- **[Tool Guide](./doc/tool-guide.md)** — Supported Markdown syntax, token definitions, grammar rules, warning recovery, and output formatting details.
+- **[How to Use](./doc/how-to-use.md)** — Step-by-step instructions to clone, run on the command line, launch the web studio, and deploy online.
 
-### Vercel Serverless Layout
-- `vercel.json` — static output directory (`web/`), `includeFiles`, and `/api/*` rewrites.
-- `api/health.py` — `GET /api/health`
-- `api/convert.py` — `POST /api/convert` (runs `ply.lex`, `ply.yacc`, and `HTMLGenerator`)
-- `api/samples.py` — `GET /api/samples/demo` and `GET /api/samples/warnings`
-- `api/_common.py` — shared path & JSON helpers (`_` prefix is not exposed as a route)
+---
 
-*(Local `python3 server.py` continues to work unchanged. GitHub Pages alone only serves static files and cannot run Python/PLY.)*
+## 6. License
+
+Released under the [MIT License](./LICENSE).

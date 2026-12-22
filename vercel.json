@@ -1,17 +1,8 @@
 {
-  "outputDirectory": "web",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/convert.py": {
-      "includeFiles": "{md2html,lexer,syntax_parser,ast_nodes,tokens,html_generator}.py"
-    },
-    "api/samples.py": {
-      "includeFiles": "samples/**"
+    "server.py": {
+      "includeFiles": "{web/**,samples/**,md2html.py,lexer.py,syntax_parser.py,ast_nodes.py,tokens.py,html_generator.py}"
     }
-  },
-  "rewrites": [
-    { "source": "/api/health", "destination": "/api/health.py" },
-    { "source": "/api/convert", "destination": "/api/convert.py" },
-    { "source": "/api/samples/demo", "destination": "/api/samples.py?name=demo" },
-    { "source": "/api/samples/warnings", "destination": "/api/samples.py?name=warnings" }
-  ]
+  }
 }

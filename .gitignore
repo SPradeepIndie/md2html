@@ -1,6 +1,27 @@
+# Python bytecode & cache
 __pycache__/
 *.py[cod]
-.vercel/
+*$py.class
+
+# PLY generated tables
 parsetab.py
 parser.out
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Vercel & environment files
+.vercel/
 .env
+.env.*
+!.env.example
+
+# Generated sample HTML outputs (keeps web/index.html tracked)
+samples/*.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp

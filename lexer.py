@@ -1,4 +1,8 @@
-"""PLY-based Lexical Analyzer (DFA scanner) for Markdown-to-HTML (md2html)."""
+"""PLY-based Lexical Analyzer (DFA scanner) for Markdown-to-HTML (md2html).
+
+Author: Sanjaya Pradeep
+Tokenizes Markdown using three exclusive states and logs recovery warnings.
+"""
 
 from typing import Any, Dict, List, Tuple
 import ply.lex as lex

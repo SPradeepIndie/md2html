@@ -1,3 +1,4 @@
+// Author: Sanjaya Pradeep | Client script for md2html Studio web interface
 const mdInput = document.getElementById("md-input");
 const filenameLabel = document.getElementById("filename-label");
 const previewFrame = document.getElementById("preview-frame");
