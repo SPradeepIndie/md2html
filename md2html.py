@@ -1,4 +1,8 @@
-"""CLI driver for the PLY-based Markdown-to-HTML (md2html) compiler."""
+"""CLI driver for the PLY-based Markdown-to-HTML (md2html) compiler.
+
+Author: Sanjaya Pradeep
+Runs the lexer -> parser -> HTML generator pipeline and exposes CLI flags.
+"""
 
 import argparse
 from pathlib import Path

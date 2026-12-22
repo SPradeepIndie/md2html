@@ -1,4 +1,9 @@
-"""HTTP web server exposing the PLY-based md2html compiler via REST API."""
+"""HTTP web server exposing the PLY-based md2html compiler via REST API.
+
+Author: Sanjaya Pradeep
+Serves both the local split-screen web studio and the Vercel serverless
+entrypoint (via the top-level ``handler`` export).
+"""
 
 import json
 import mimetypes
@@ -112,6 +117,10 @@ class Md2HtmlHandler(BaseHTTPRequestHandler):
 
         result = convert_markdown(markdown, title=title.strip()[:120])
         _json_response(self, 200, result)
+
+
+# Top-level entrypoint required by Vercel's Python serverless runtime.
+handler = Md2HtmlHandler
 
 
 def main() -> None:

@@ -1,4 +1,8 @@
-"""PLY-based LALR(1) Syntax Analyzer (BNF parser) for Markdown-to-HTML (md2html)."""
+"""PLY-based LALR(1) Syntax Analyzer (BNF parser) for Markdown-to-HTML (md2html).
+
+Author: Sanjaya Pradeep
+Builds a structured DocumentNode AST from tokens with zero grammar conflicts.
+"""
 
 from typing import Any, Dict, List, Optional, Tuple
 import ply.yacc as yacc

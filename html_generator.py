@@ -1,4 +1,8 @@
-"""HTML code generator for the md2html DocumentNode AST."""
+"""HTML code generator for the md2html DocumentNode AST.
+
+Author: Sanjaya Pradeep
+Emits escaped, styled HTML5 output while blocking unsafe URL schemes.
+"""
 
 import html
 from typing import Dict, List
