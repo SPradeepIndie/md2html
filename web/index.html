@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>md2html — PLY Markdown-to-HTML Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">PLY 3.11</span>
+      <div>
+        <h1>md2html Studio</h1>
+        <p>Markdown-to-HTML compiler powered by <code>ply.lex</code> &amp; <code>ply.yacc</code></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-demo" type="button" class="btn secondary">Load Demo</button>
+      <button id="btn-warn" type="button" class="btn secondary">Warning Sample</button>
+      <label class="btn secondary file-btn">
+        Upload .md
+        <input id="file-input" type="file" accept=".md,.markdown,.txt">
+      </label>
+      <button id="btn-copy" type="button" class="btn secondary">Copy HTML</button>
+      <button id="btn-download" type="button" class="btn primary">Download .html</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane editor-pane">
+      <div class="pane-header">
+        <span>Markdown Input</span>
+        <span id="filename-label" class="muted">untitled.md</span>
+      </div>
+      <textarea id="md-input" spellcheck="false" placeholder="Type or paste Markdown here..."></textarea>
+      <div class="statusbar">
+        <span id="stat-tokens">0 tokens</span>
+        <span id="stat-blocks">0 blocks</span>
+        <span id="stat-warnings">0 warnings</span>
+        <span id="stat-engine" class="ok">Ready</span>
+      </div>
+    </section>
+
+    <section class="pane output-pane">
+      <div class="pane-header tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="preview" aria-selected="true">Preview</button>
+        <button role="tab" class="tab" data-tab="html" aria-selected="false">HTML Code</button>
+        <button role="tab" class="tab" data-tab="tokens" aria-selected="false">Tokens</button>
+        <button role="tab" class="tab" data-tab="ast" aria-selected="false">AST</button>
+        <button role="tab" class="tab" data-tab="diagnostics" aria-selected="false">Diagnostics</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-preview">
+        <iframe id="preview-frame" title="Rendered HTML preview" sandbox="allow-same-origin"></iframe>
+      </div>
+      <div class="tab-panel" id="panel-html">
+        <pre><code id="html-output"></code></pre>
+      </div>
+      <div class="tab-panel" id="panel-tokens">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Line:Col</th><th>Token</th><th>Value</th></tr>
+            </thead>
+            <tbody id="tokens-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-ast">
+        <pre><code id="ast-output"></code></pre>
+      </div>
+      <div class="tab-panel" id="panel-diagnostics">
+        <div id="diag-output" class="diag-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
